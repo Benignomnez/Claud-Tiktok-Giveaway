@@ -3,7 +3,6 @@
   if (!root) return;
 
   var endDate = new Date(root.getAttribute('data-end-date')).getTime();
-  var promoCode = root.getAttribute('data-promo-code') || 'THANKYOU100';
 
   var daysEl = root.querySelector('[data-lp-days]');
   var hoursEl = root.querySelector('[data-lp-hours]');
@@ -34,8 +33,8 @@
 
     var closed = (endDate - Date.now() <= 0);
     var msg = closed
-      ? '★  Entries are now closed — winners announced soon. Watch @lifeprousa  ★  Thank you for celebrating 100K with us  '
-      : '★  Giveaway ends in ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's  ★  Enter now on Instagram  ★  10 winners • No purchase necessary  ';
+      ? '★  Entries are now closed — winner announced soon. Watch @lifeprousa  ★  Happy Season of Giving from Lifepro  '
+      : '★  Giveaway ends in ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's  ★  Comment RUMBLEX on Instagram  ★  1 winner • No purchase necessary  ';
     marqueeEls.forEach(function (el) { el.textContent = msg; });
   }
 
@@ -49,18 +48,6 @@
       var anyClosed = items.some(function (d) { return !d.open; });
       items.forEach(function (d) { d.open = anyClosed; });
       toggleAllBtn.textContent = anyClosed ? 'Collapse All' : 'Expand All';
-    });
-  }
-
-  var copyBtn = root.querySelector('[data-lp-copy-code]');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      try {
-        if (navigator.clipboard) navigator.clipboard.writeText(promoCode);
-      } catch (e) {}
-      var prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied ✓';
-      setTimeout(function () { copyBtn.textContent = prev; }, 2000);
     });
   }
 
