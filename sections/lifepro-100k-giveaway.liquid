@@ -297,9 +297,10 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
             <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-white); background: var(--lp-gradient-h); padding: 6px 12px; border-radius: 999px;">{{ section.settings.prize_winner_badge }}</span>
           </div>
           <h3 style="font-size: 28px; margin-bottom: 6px;">{{ section.settings.prize_name }}</h3>
-          <p style="font-size: 15px; color: var(--lp-fg-3); margin-bottom: 24px;">{{ section.settings.prize_subtitle }}</p>
+          <p style="font-size: 15px; color: var(--lp-fg-3); margin-bottom: 4px;">{{ section.settings.prize_subtitle }}</p>
+          <p style="font-size: 13px; color: var(--lp-fg-3); margin-bottom: 24px;">Approximate Retail Value: {{ section.settings.prize_arv }}</p>
           {% if section.settings.prize_image %}
-            <div style="aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; margin-bottom: 24px;">
+            <div style="aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; margin-bottom: 24px; background: var(--lp-rest-40); display: flex; align-items: center; justify-content: center;">
               <img
                 src="{{ section.settings.prize_image | image_url: width: 1200 }}"
                 srcset="{{ section.settings.prize_image | image_url: width: 600 }} 600w, {{ section.settings.prize_image | image_url: width: 1200 }} 1200w"
@@ -308,7 +309,7 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
                 width="{{ section.settings.prize_image.width }}"
                 height="{{ section.settings.prize_image.height }}"
                 loading="lazy"
-                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                style="width: 100%; height: 100%; object-fit: contain; display: block;"
               >
             </div>
           {% else %}
@@ -491,7 +492,7 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_06_body }}</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_06_body }}<p>Approximate Retail Value (ARV): {{ section.settings.prize_arv }}.</p></div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
@@ -798,6 +799,13 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
       "id": "prize_note",
       "label": "Prize fine print",
       "default": "Standard U.S. shipping included. No cash alternative, substitution, or transfer permitted except at Sponsor's discretion."
+    },
+    {
+      "type": "text",
+      "id": "prize_arv",
+      "label": "Prize ARV (approximate retail value)",
+      "default": "$339.98",
+      "info": "Shown on the prize card and in the Prize official rule."
     },
     {
       "type": "header",
