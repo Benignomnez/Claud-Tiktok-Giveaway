@@ -3,6 +3,8 @@
   if (!root) return;
 
   var endDate = new Date(root.getAttribute('data-end-date')).getTime();
+  var igHandle = root.getAttribute('data-instagram-handle') || '@lifeprousa';
+  var entryKeyword = root.getAttribute('data-entry-keyword') || 'RUMBLEX';
 
   var daysEl = root.querySelector('[data-lp-days]');
   var hoursEl = root.querySelector('[data-lp-hours]');
@@ -33,8 +35,8 @@
 
     var closed = (endDate - Date.now() <= 0);
     var msg = closed
-      ? '★  Entries are now closed — winner announced soon. Watch @lifeprousa  ★  Happy Season of Giving from Lifepro  '
-      : '★  Giveaway ends in ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's  ★  Comment RUMBLEX on Instagram  ★  1 winner • No purchase necessary  ';
+      ? '★  Entries are now closed — winner announced soon. Watch ' + igHandle + '  ★  Happy Season of Giving from Lifepro  '
+      : '★  Giveaway ends in ' + d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's  ★  Comment ' + entryKeyword + ' on Instagram  ★  1 winner • No purchase necessary  ';
     marqueeEls.forEach(function (el) { el.textContent = msg; });
   }
 

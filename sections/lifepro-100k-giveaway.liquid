@@ -209,21 +209,27 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
 <div
   class="lp-giveaway"
   data-lp-giveaway
-  data-end-date="2026-12-14T23:59:59-05:00"
+  data-end-date="{{ section.settings.giveaway_end_datetime }}"
+  data-instagram-handle="{{ section.settings.instagram_handle }}"
+  data-entry-keyword="{{ section.settings.entry_keyword }}"
   style="font-family: var(--lp-font-primary); color: var(--lp-fg-1); background: var(--lp-white);"
 >
 
   <!-- ============ TOP BAR ============ -->
   <header style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(33,35,34,0.08);">
     <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-      <img src="{{ 'lifepro-logo-primary.png' | asset_url }}" alt="Lifepro" style="height: 30px; width: auto;">
+      {% if section.settings.logo_image %}
+        <img src="{{ section.settings.logo_image | image_url: width: 300 }}" alt="Lifepro" style="height: 30px; width: auto;">
+      {% else %}
+        <img src="{{ 'lifepro-logo-primary.png' | asset_url }}" alt="Lifepro" style="height: 30px; width: auto;">
+      {% endif %}
       <nav class="lp-desk-nav" aria-label="Section navigation" style="align-items: center; gap: 28px; margin: 0 auto;">
-        <a href="#prizes" class="lp-navlink">Prizes</a>
-        <a href="#how-to-enter" class="lp-navlink">How to Enter</a>
-        <a href="#timeline" class="lp-navlink">Timeline</a>
-        <a href="#rules" class="lp-navlink">Official Rules</a>
+        <a href="#prizes" class="lp-navlink">{{ section.settings.nav_label_prizes }}</a>
+        <a href="#how-to-enter" class="lp-navlink">{{ section.settings.nav_label_enter }}</a>
+        <a href="#timeline" class="lp-navlink">{{ section.settings.nav_label_timeline }}</a>
+        <a href="#rules" class="lp-navlink">{{ section.settings.nav_label_rules }}</a>
       </nav>
-      <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 42px; padding: 0 22px; font-size: 13px;">Enter On Instagram</a>
+      <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 42px; padding: 0 22px; font-size: 13px;">{{ section.settings.cta_button_text }}</a>
     </div>
     <div class="lp-marquee-wrap" aria-hidden="true" style="overflow: hidden; background: var(--lp-matte-black); color: var(--lp-white);">
       <div class="lp-marquee-track" style="padding: 9px 0;">
@@ -247,25 +253,25 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
     </div>
 
     <div style="position: relative; max-width: 900px; margin: 0 auto; padding: 84px 24px 92px; text-align: center;">
-      <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 20px;">Lifepro Season Of Giving Giveaway</span>
+      <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 20px;">{{ section.settings.hero_eyebrow }}</span>
       <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 18px; border-radius: 999px; background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); box-shadow: var(--lp-shadow-card);">
-        <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">1 Winner</span>
+        <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{{ section.settings.hero_winner_badge }}</span>
         <span style="width: 4px; height: 4px; border-radius: 999px; background: var(--lp-fg-3);"></span>
-        <span style="font-size: 13px; color: var(--lp-fg-2);">Signed By Malik Willis</span>
+        <span style="font-size: 13px; color: var(--lp-fg-2);">{{ section.settings.hero_signed_by }}</span>
       </div>
-      <h1 style="font-size: clamp(38px, 6vw, 68px); line-height: 1.08; margin: 0 auto 22px; max-width: 16ch;">Win A Rumblex 4D Plus Vibration Plate, Signed By Malik Willis</h1>
-      <p style="font-size: clamp(17px, 2.1vw, 20px); line-height: 1.6; color: var(--lp-fg-2); max-width: 60ch; margin: 0 auto 34px;">'Tis the season of giving — and we're giving back to our Instagram community. Follow @lifeprousa and comment "RUMBLEX" on our giveaway Reel for a chance to win. Comment as many times as you like — every comment is a new entry.</p>
+      <h1 style="font-size: clamp(38px, 6vw, 68px); line-height: 1.08; margin: 0 auto 22px; max-width: 16ch;">{{ section.settings.hero_heading }}</h1>
+      <div style="font-size: clamp(17px, 2.1vw, 20px); line-height: 1.6; color: var(--lp-fg-2); max-width: 60ch; margin: 0 auto 34px;">{{ section.settings.hero_subheading }}</div>
       <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center;">
-        <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
+        <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-          Enter On Instagram
+          {{ section.settings.cta_button_text }}
         </a>
-        <a href="#how-to-enter" class="lp-btn lp-btn--secondary" style="height: 56px; padding: 0 30px; font-size: 15px;">See How To Enter</a>
+        <a href="#how-to-enter" class="lp-btn lp-btn--secondary" style="height: 56px; padding: 0 30px; font-size: 15px;">{{ section.settings.hero_secondary_cta_text }}</a>
       </div>
-      <p style="font-size: 13px; color: var(--lp-fg-3); margin: 26px 0 0;">No purchase necessary • 1 winner • Ends December 14, 2026</p>
+      <p style="font-size: 13px; color: var(--lp-fg-3); margin: 26px 0 0;">{{ section.settings.hero_fine_print }}</p>
       <a href="#timeline" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 16px; border-radius: 999px; background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); box-shadow: var(--lp-shadow-card);">
         <span style="width: 7px; height: 7px; border-radius: 999px; background: var(--lp-bright-red); animation: lp-pulse 2s ease-in-out infinite;"></span>
-        <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--lp-font-display); font-weight: 700; color: var(--lp-fg-2);">Entries close in</span>
+        <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--lp-font-display); font-weight: 700; color: var(--lp-fg-2);">{{ section.settings.hero_countdown_label }}</span>
         <span data-lp-hero-count style="font-size: 13px; font-weight: 600; color: var(--lp-fg-1);">—</span>
       </a>
       <div style="display: flex; justify-content: center; margin-top: 34px;">
@@ -278,17 +284,17 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
   <section id="prizes" style="background: var(--lp-white); padding: 88px 24px; scroll-margin-top: 76px;" data-reveal>
     <div style="max-width: 720px; margin: 0 auto;">
       <div style="text-align: center; max-width: 560px; margin: 0 auto 44px;">
-        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">Grand Prize</span>
-        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">One Winner. One Epic Prize.</h2>
-        <p style="font-size: 18px; color: var(--lp-fg-2);">Lifepro's most powerful recovery tool, autographed by Malik Willis, shipped straight to your door.</p>
+        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">{{ section.settings.prizes_eyebrow }}</span>
+        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">{{ section.settings.prizes_heading }}</h2>
+        <p style="font-size: 18px; color: var(--lp-fg-2);">{{ section.settings.prizes_subheading }}</p>
       </div>
 
       <div style="position: relative; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); box-shadow: var(--lp-shadow-product);">
         <div style="height: 6px; background: var(--lp-gradient-h);"></div>
         <div style="padding: 36px 32px 34px; display: flex; flex-direction: column;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
-            <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Grand Prize</span>
-            <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-white); background: var(--lp-gradient-h); padding: 6px 12px; border-radius: 999px;">1 Winner</span>
+            <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{{ section.settings.prize_card_badge }}</span>
+            <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-white); background: var(--lp-gradient-h); padding: 6px 12px; border-radius: 999px;">{{ section.settings.prize_winner_badge }}</span>
           </div>
           <h3 style="font-size: 28px; margin-bottom: 6px;">{{ section.settings.prize_name }}</h3>
           <p style="font-size: 15px; color: var(--lp-fg-3); margin-bottom: 24px;">{{ section.settings.prize_subtitle }}</p>
@@ -320,9 +326,9 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
   <section id="how-to-enter" style="background: var(--lp-rest-40); padding: 88px 24px; scroll-margin-top: 76px;" data-reveal>
     <div style="max-width: 1000px; margin: 0 auto;">
       <div style="text-align: center; max-width: 620px; margin: 0 auto 54px;">
-        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">How To Enter</span>
-        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">Two Simple Steps</h2>
-        <p style="font-size: 18px; color: var(--lp-fg-2);">It takes about ten seconds — no purchase necessary. Comment as many times as you want for more chances to win.</p>
+        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">{{ section.settings.enter_eyebrow }}</span>
+        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">{{ section.settings.enter_heading }}</h2>
+        <p style="font-size: 18px; color: var(--lp-fg-2);">{{ section.settings.enter_subheading }}</p>
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; max-width: 700px; margin: 0 auto;">
@@ -331,23 +337,23 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
             <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 38px; line-height: 1; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">1</span>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lp-journey-orange)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="var(--lp-journey-orange)" stroke="none"></circle></svg>
           </div>
-          <p style="font-size: 17px; color: var(--lp-fg-1); margin: 0; line-height: 1.5;">Follow <strong style="font-weight: 600;">@lifeprousa</strong></p>
+          <div style="font-size: 17px; color: var(--lp-fg-1); margin: 0; line-height: 1.5;">{{ section.settings.enter_step_1 }}</div>
         </div>
         <div style="position: relative; background: var(--lp-white); border-radius: 16px; padding: 30px 26px; box-shadow: var(--lp-shadow-card); border: 1px solid rgba(33,35,34,0.06);">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
             <span style="font-family: var(--lp-font-display); font-weight: 700; font-size: 38px; line-height: 1; background: var(--lp-gradient-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">2</span>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--lp-journey-orange)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="var(--lp-journey-orange)" stroke="none"></circle></svg>
           </div>
-          <p style="font-size: 17px; color: var(--lp-fg-1); margin: 0; line-height: 1.5;">Comment <strong style="font-weight: 600;">"RUMBLEX"</strong> on the giveaway Reel</p>
+          <div style="font-size: 17px; color: var(--lp-fg-1); margin: 0; line-height: 1.5;">{{ section.settings.enter_step_2 }}</div>
         </div>
       </div>
 
       <div style="text-align: center; margin-top: 44px;">
-        <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
+        <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-          Enter Now On Instagram
+          {{ section.settings.enter_cta_text }}
         </a>
-        <p style="font-size: 13px; color: var(--lp-fg-3); margin: 16px 0 0;">No limit on entries — each qualifying comment counts separately.</p>
+        <p style="font-size: 13px; color: var(--lp-fg-3); margin: 16px 0 0;">{{ section.settings.enter_fine_print }}</p>
       </div>
     </div>
   </section>
@@ -356,13 +362,13 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
   <section id="timeline" style="background: var(--lp-white); padding: 88px 24px; scroll-margin-top: 76px;" data-reveal>
     <div style="max-width: 1000px; margin: 0 auto;">
       <div style="text-align: center; max-width: 620px; margin: 0 auto 44px;">
-        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">Giveaway Timeline</span>
-        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">Mark Your Calendar</h2>
+        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">{{ section.settings.timeline_eyebrow }}</span>
+        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">{{ section.settings.timeline_heading }}</h2>
       </div>
 
       <!-- countdown -->
       <div style="max-width: 560px; margin: 0 auto 50px; background: var(--lp-rest-40); border-radius: 20px; padding: 32px 24px; text-align: center;">
-        <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-fg-3); margin-bottom: 20px;">Entries Close In</span>
+        <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-fg-3); margin-bottom: 20px;">{{ section.settings.countdown_heading }}</span>
         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
           <div style="background: var(--lp-white); border-radius: 12px; padding: 16px 8px;">
             <span data-lp-days style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: clamp(28px, 7vw, 40px); line-height: 1; color: var(--lp-fg-1);">--</span>
@@ -385,21 +391,21 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px;">
         <div style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); border-radius: 14px; padding: 24px;">
-          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">Start Date</span>
-          <p style="margin: 0; font-size: 18px; color: var(--lp-fg-1);">December 7, 2026</p>
+          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">{{ section.settings.timeline_start_label }}</span>
+          <p style="margin: 0; font-size: 18px; color: var(--lp-fg-1);">{{ section.settings.timeline_start_value }}</p>
         </div>
         <div style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); border-radius: 14px; padding: 24px;">
-          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">End Date</span>
-          <p style="margin: 0; font-size: 18px; color: var(--lp-fg-1);">December 14, 2026</p>
-          <p style="margin: 4px 0 0; font-size: 14px; color: var(--lp-fg-3);">11:59:59 PM Eastern Time</p>
+          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">{{ section.settings.timeline_end_label }}</span>
+          <p style="margin: 0; font-size: 18px; color: var(--lp-fg-1);">{{ section.settings.timeline_end_value }}</p>
+          <p style="margin: 4px 0 0; font-size: 14px; color: var(--lp-fg-3);">{{ section.settings.timeline_end_note }}</p>
         </div>
         <div style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); border-radius: 14px; padding: 24px;">
-          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">Winner Selection</span>
-          <p style="margin: 0; font-size: 15px; color: var(--lp-fg-2);">By December 16, 2026, 11:59:59 PM Eastern Time</p>
+          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">{{ section.settings.timeline_selection_label }}</span>
+          <p style="margin: 0; font-size: 15px; color: var(--lp-fg-2);">{{ section.settings.timeline_selection_value }}</p>
         </div>
         <div style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.10); border-radius: 14px; padding: 24px;">
-          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">Winner Notification</span>
-          <p style="margin: 0; font-size: 15px; color: var(--lp-fg-2);">Instagram Direct Message only</p>
+          <span style="display: block; font-family: var(--lp-font-display); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--lp-journey-orange); margin-bottom: 10px;">{{ section.settings.timeline_notification_label }}</span>
+          <p style="margin: 0; font-size: 15px; color: var(--lp-fg-2);">{{ section.settings.timeline_notification_value }}</p>
         </div>
       </div>
     </div>
@@ -409,9 +415,9 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
   <section id="rules" style="background: var(--lp-rest-40); padding: 88px 24px; scroll-margin-top: 76px;" data-reveal>
     <div style="max-width: 840px; margin: 0 auto;">
       <div style="text-align: center; max-width: 620px; margin: 0 auto 44px;">
-        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">Official Rules</span>
-        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">Terms &amp; Conditions</h2>
-        <p style="font-size: 16px; color: var(--lp-fg-2);">No purchase necessary to enter or win. Please read the complete official rules below.</p>
+        <span class="lp-eyebrow" style="justify-content: center; margin-bottom: 16px;">{{ section.settings.rules_eyebrow }}</span>
+        <h2 style="font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px;">{{ section.settings.rules_heading }}</h2>
+        <p style="font-size: 16px; color: var(--lp-fg-2);">{{ section.settings.rules_subheading }}</p>
         <button type="button" data-lp-toggle-all style="margin-top: 20px; height: 40px; padding: 0 22px; border: 1px solid rgba(33,35,34,0.16); background: var(--lp-white); cursor: pointer; border-radius: 999px; font-family: var(--lp-font-display); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp-fg-1);">Expand All</button>
       </div>
 
@@ -419,127 +425,127 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">01</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Sponsor</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_01_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">The Giveaway is offered solely and directly by <strong>Chai Vision LLC</strong>, doing business as Lifepro ("Sponsor"). Sponsor's business address is 465 Industrial Way W, Eatontown, NJ 07725. No other company, brand, or individual is a sponsor, co-sponsor, or administrator of this Giveaway.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_01_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">02</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Giveaway Period</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_02_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">The Giveaway opens on <strong>December 7, 2026</strong>, at the time the designated Giveaway Reel is published to the @lifeprousa Instagram account ("Start Date"), and closes on <strong>December 14, 2026 at 11:59:59 PM Eastern Time</strong> ("End Date") (collectively, the "Giveaway Period"). Entries received before or after the Giveaway Period are not eligible. Sponsor's records are the official timekeeper for the Giveaway.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_02_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">03</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Eligibility</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_03_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">The Giveaway is open only to legal residents of the fifty (50) United States and the District of Columbia who are at least eighteen (18) years of age and the age of majority in their state of residence at the time of entry, and who have a valid Instagram account in good standing.<br><br>Employees of Sponsor and its promotional partner, Malik Willis, and their immediate family members and members of the same household (whether related or not), are not eligible to enter or win.<br><br>The Giveaway is void where prohibited or restricted by law.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_03_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">04</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">How to Enter</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_04_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">During the Giveaway Period, to be entered, an individual must:<ul style="margin:8px 0 0;padding-left:20px;"><li>Follow <strong>@lifeprousa</strong> on Instagram.</li><li>Comment <strong>"RUMBLEX"</strong> on the designated Giveaway Reel on the @lifeprousa Instagram account.</li></ul><br>Each separate qualifying comment constitutes one (1) entry ("Entry"). <strong>There is no limit on the number of qualifying comments an Entrant may submit.</strong><br><br>Entrants must follow @lifeprousa on Instagram to be eligible, and comments from accounts that do not follow @lifeprousa are invalid. Other engagement is optional and earns no additional entries. Automated, bot-generated, fraudulent, late, or Instagram-removed comments are invalid and ineligible. No purchase or payment of any kind is required to enter or win.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_04_body }}<ul style="margin:8px 0 0;padding-left:20px;"><li>{{ section.settings.rule_04_step_1 }}</li><li>{{ section.settings.rule_04_step_2 }}</li></ul>{{ section.settings.rule_04_outro }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">05</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Winner Selection &amp; Odds</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_05_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">One (1) potential winner will be selected in a <strong>random drawing</strong> from among all eligible Entries received during the Giveaway Period. The drawing will be conducted by Sponsor, or Sponsor's designated representative, <strong>by December 16, 2026, at 11:59:59 PM Eastern Time</strong>. Each eligible Entry has an equal chance of being selected.<br><br><strong>Odds of winning depend on the total number of eligible Entries received during the Giveaway Period.</strong> Only Entries that satisfy all requirements in the How to Enter section and the eligibility requirements in the Eligibility section will be included in the drawing.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_05_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">06</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Prize</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_06_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">One (1) Lifepro Rumblex 4D Plus Vibration Plate signed by Malik Willis.<br><br>Standard U.S. shipping is included. The winner is responsible for any and all applicable federal, state, and local taxes associated with the receipt of the prize. No cash alternative, substitution, or transfer of the prize is permitted, except that Sponsor reserves the right, in its sole discretion, to substitute a prize of equal or greater value if the advertised prize becomes unavailable for any reason. The winner may be required to complete an IRS Form W-9 or equivalent if the value of the prize meets applicable reporting thresholds.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_06_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">07</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Winner Notification and Claim</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_07_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">The potential winner will be notified by direct message (DM) from the official @lifeprousa Instagram account. The potential winner must respond within <strong>forty-eight (48) hours</strong> of notification and verify eligibility and shipping details to claim the prize. Sponsor will never ask for payment or credit card details to claim a prize.<br><br>If a potential winner is ineligible, cannot be reached, or fails to respond within the required time period, that potential winner will <strong>forfeit the prize</strong> and Sponsor reserves the right, in its sole discretion, to select an alternate winner from the remaining eligible Entries.<br><br>The winner may be announced publicly on Lifepro's Instagram account and/or Stories. By accepting the prize, the winner grants Sponsor permission to use their Instagram username and comment content for promotional purposes related to the Giveaway, without additional compensation, except where prohibited by law.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_07_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">08</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">General Conditions</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_08_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">Entrants agree to these Rules. Sponsor reserves the right, in its sole discretion and as permitted by law, to disqualify any individual who tampers with the entry process, engages in fraud, or violates these Rules, and to modify, suspend, or cancel the Giveaway if it is compromised or if technical failures or any other factor beyond Sponsor's reasonable control impairs its integrity.<br><br>Sponsor is not responsible for lost, late, incomplete, invalid, or misdirected Entries, or for any technical, hardware, software, or network failures of any kind related to participating in this Giveaway.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_08_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">09</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Instagram Disclaimer and Release</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_09_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">This Giveaway is in no way sponsored, endorsed, administered by, or associated with Instagram or Meta Platforms, Inc. Entrants release Instagram and Meta Platforms, Inc. from any and all liability in connection with this Giveaway, to the extent permitted by law.<br><br>By entering, each Entrant also releases and agrees to hold harmless Sponsor and its officers, directors, employees, and agents from any claims, damages, losses, or liabilities arising out of or in connection with participation in the Giveaway or the acceptance, use, or misuse of the prize, to the maximum extent permitted by applicable law.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_09_body }}</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">10</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Privacy</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_10_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">Personal information collected in connection with this Giveaway (such as a shipping address collected from the winner) will be used by Sponsor solely to administer the Giveaway and deliver the prize, in accordance with <a href="{{ section.settings.privacy_url }}">lifeprofitness.com/policies/contact-information</a>.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_10_body }} Read our <a href="{{ section.settings.privacy_url }}">Privacy Policy</a>.</div>
         </details>
 
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">11</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Disputes &amp; Governing Law</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_11_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
@@ -551,36 +557,36 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
         <details style="background: var(--lp-white); border: 1px solid rgba(33,35,34,0.08); border-radius: 12px; overflow: hidden;">
           <summary style="display: flex; align-items: center; gap: 16px; cursor: pointer; padding: 20px 24px; user-select: none;">
             <span style="flex: none; font-family: var(--lp-font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; color: var(--lp-journey-orange); min-width: 26px;">12</span>
-            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">Contact</span>
+            <span style="flex: 1; font-size: 17px; font-weight: 600; color: var(--lp-fg-1);">{{ section.settings.rule_12_title }}</span>
             <span class="lp-acc-plus" style="flex: none; width: 22px; height: 22px; position: relative; transition: transform 220ms var(--lp-ease); color: var(--lp-fg-3);">
               <span style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: currentColor; transform: translateY(-50%); border-radius: 2px;"></span>
               <span style="position: absolute; left: 50%; top: 0; height: 100%; width: 2px; background: currentColor; transform: translateX(-50%); border-radius: 2px;"></span>
             </span>
           </summary>
-          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">Questions about these Rules may be directed to <a href="mailto:support@lifeprofitness.com">support@lifeprofitness.com</a>.</div>
+          <div style="padding: 4px 24px 24px 66px; font-size: 15px; line-height: 1.65; color: var(--lp-fg-2);">{{ section.settings.rule_12_body }}</div>
         </details>
       </div>
-      <p style="font-size: 13px; color: var(--lp-fg-3); margin: 28px 0 0; text-align: center;">Last updated December 4, 2026.</p>
+      <p style="font-size: 13px; color: var(--lp-fg-3); margin: 28px 0 0; text-align: center;">{{ section.settings.rules_last_updated }}</p>
     </div>
   </section>
 
   <!-- ============ FINAL CTA ============ -->
   <section style="padding: 24px 24px 88px;" data-reveal>
     <div style="max-width: 1000px; margin: 0 auto; text-align: center; border-radius: 24px; background: radial-gradient(120% 140% at 50% 0%, var(--lp-rest) 0%, var(--lp-rest-40) 100%); padding: 64px 32px;">
-      <h2 style="font-size: clamp(30px, 4.5vw, 46px); margin-bottom: 16px; max-width: 18ch; margin-left: auto; margin-right: auto;">Ready To Win The Rumblex 4D Plus?</h2>
-      <p style="font-size: 18px; color: var(--lp-fg-2); max-width: 46ch; margin: 0 auto 32px;">Follow @lifeprousa and comment "RUMBLEX" on our giveaway Reel. Takes ten seconds — no purchase necessary.</p>
-      <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
+      <h2 style="font-size: clamp(30px, 4.5vw, 46px); margin-bottom: 16px; max-width: 18ch; margin-left: auto; margin-right: auto;">{{ section.settings.final_cta_heading }}</h2>
+      <p style="font-size: 18px; color: var(--lp-fg-2); max-width: 46ch; margin: 0 auto 32px;">{{ section.settings.final_cta_subheading }}</p>
+      <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="height: 56px; padding: 0 34px; font-size: 15px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-        Enter On Instagram
+        {{ section.settings.cta_button_text }}
       </a>
     </div>
   </section>
 
   <!-- ============ STICKY MOBILE CTA ============ -->
   <div class="lp-sticky-cta" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(33,35,34,0.10);">
-    <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="width: 100%; height: 52px; font-size: 15px;">
+    <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="lp-btn lp-btn--primary" style="width: 100%; height: 52px; font-size: 15px;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle></svg>
-      Enter On Instagram
+      {{ section.settings.cta_button_text }}
     </a>
   </div>
 
@@ -588,17 +594,21 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
   <footer style="background: var(--lp-matte-black); color: rgba(255,255,255,0.7); padding: 56px 24px 40px;">
     <div style="max-width: 1000px; margin: 0 auto;">
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.12);">
-        <img src="{{ 'lifepro-logo-primary.png' | asset_url }}" alt="Lifepro" style="height: 28px; width: auto; filter: brightness(0) invert(1);">
+        {% if section.settings.logo_image %}
+          <img src="{{ section.settings.logo_image | image_url: width: 300 }}" alt="Lifepro" style="height: 28px; width: auto; filter: brightness(0) invert(1);">
+        {% else %}
+          <img src="{{ 'lifepro-logo-primary.png' | asset_url }}" alt="Lifepro" style="height: 28px; width: auto; filter: brightness(0) invert(1);">
+        {% endif %}
         <nav style="display: flex; flex-wrap: wrap; gap: 24px 32px; font-size: 14px;">
-          <a href="{{ section.settings.privacy_url }}" style="color: rgba(255,255,255,0.75);">Privacy Policy</a>
-          <a href="{{ section.settings.terms_url }}" style="color: rgba(255,255,255,0.75);">Terms of Service</a>
-          <a href="https://instagram.com/lifeprousa" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.75);">@lifeprousa</a>
+          <a href="{{ section.settings.privacy_url }}" style="color: rgba(255,255,255,0.75);">{{ section.settings.footer_privacy_label }}</a>
+          <a href="{{ section.settings.terms_url }}" style="color: rgba(255,255,255,0.75);">{{ section.settings.footer_terms_label }}</a>
+          <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.75);">{{ section.settings.instagram_handle }}</a>
         </nav>
       </div>
       <div style="padding-top: 28px; display: flex; flex-direction: column; gap: 16px;">
-        <p style="font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.55); margin: 0; max-width: 70ch;"><strong style="color: rgba(255,255,255,0.75); font-weight: 600;">Instagram Disclaimer:</strong> This promotion is in no way sponsored, endorsed, administered by, or associated with Instagram or Meta.</p>
-        <p style="font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.45); margin: 0; max-width: 78ch;">No purchase necessary. Void where prohibited. Open to legal residents of the 50 United States and D.C., 18 years or older. Sponsor: Chai Vision LLC, 465 Industrial Way W, Eatontown, NJ 07725. See Official Rules above for complete details.</p>
-        <p style="font-size: 12px; color: rgba(255,255,255,0.4); margin: 8px 0 0;">© 2026 Lifepro. All rights reserved.</p>
+        <div style="font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.55); margin: 0; max-width: 70ch;">{{ section.settings.footer_ig_disclaimer }}</div>
+        <div style="font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.45); margin: 0; max-width: 78ch;">{{ section.settings.footer_legal_line }}</div>
+        <p style="font-size: 12px; color: rgba(255,255,255,0.4); margin: 8px 0 0;">{{ section.settings.footer_copyright }}</p>
       </div>
     </div>
   </footer>
@@ -611,6 +621,161 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
 {
   "name": "Season of Giving Giveaway",
   "settings": [
+    {
+      "type": "header",
+      "content": "Shared content"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "label": "Instagram handle",
+      "default": "@lifeprousa"
+    },
+    {
+      "type": "text",
+      "id": "instagram_url",
+      "label": "Instagram URL",
+      "default": "https://instagram.com/lifeprousa"
+    },
+    {
+      "type": "text",
+      "id": "entry_keyword",
+      "label": "Entry comment keyword",
+      "default": "RUMBLEX"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "Main CTA button text",
+      "default": "Enter On Instagram",
+      "info": "Used in the header, hero, final CTA, and sticky mobile bar."
+    },
+    {
+      "type": "text",
+      "id": "giveaway_end_datetime",
+      "label": "Giveaway end date/time (ISO 8601)",
+      "default": "2026-12-14T23:59:59-05:00",
+      "info": "Drives the live countdown timer. Format: YYYY-MM-DDTHH:MM:SS-05:00"
+    },
+    {
+      "type": "header",
+      "content": "Top bar"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_prizes",
+      "label": "Nav label — Prizes",
+      "default": "Prizes"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_enter",
+      "label": "Nav label — How to Enter",
+      "default": "How to Enter"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_timeline",
+      "label": "Nav label — Timeline",
+      "default": "Timeline"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_rules",
+      "label": "Nav label — Official Rules",
+      "default": "Official Rules"
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Eyebrow",
+      "default": "Lifepro Season Of Giving Giveaway"
+    },
+    {
+      "type": "text",
+      "id": "hero_winner_badge",
+      "label": "Winner count badge",
+      "default": "1 Winner"
+    },
+    {
+      "type": "text",
+      "id": "hero_signed_by",
+      "label": "Signed-by badge",
+      "default": "Signed By Malik Willis"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Heading",
+      "default": "Win A Rumblex 4D Plus Vibration Plate, Signed By Malik Willis"
+    },
+    {
+      "type": "richtext",
+      "id": "hero_subheading",
+      "label": "Subheading",
+      "default": "<p>'Tis the season of giving — and we're giving back to our Instagram community. Follow @lifeprousa and comment \"RUMBLEX\" on our giveaway Reel for a chance to win. Comment as many times as you like — every comment is a new entry.</p>"
+    },
+    {
+      "type": "text",
+      "id": "hero_secondary_cta_text",
+      "label": "Secondary button text",
+      "default": "See How To Enter"
+    },
+    {
+      "type": "text",
+      "id": "hero_countdown_label",
+      "label": "Countdown chip label",
+      "default": "Entries close in"
+    },
+    {
+      "type": "text",
+      "id": "hero_fine_print",
+      "label": "Fine print",
+      "default": "No purchase necessary • 1 winner • Ends December 14, 2026"
+    },
+    {
+      "type": "header",
+      "content": "Grand prize"
+    },
+    {
+      "type": "text",
+      "id": "prizes_eyebrow",
+      "label": "Eyebrow",
+      "default": "Grand Prize"
+    },
+    {
+      "type": "text",
+      "id": "prizes_heading",
+      "label": "Heading",
+      "default": "One Winner. One Epic Prize."
+    },
+    {
+      "type": "text",
+      "id": "prizes_subheading",
+      "label": "Subheading",
+      "default": "Lifepro's most powerful recovery tool, autographed by Malik Willis, shipped straight to your door."
+    },
+    {
+      "type": "text",
+      "id": "prize_card_badge",
+      "label": "Prize card badge",
+      "default": "Grand Prize"
+    },
+    {
+      "type": "text",
+      "id": "prize_winner_badge",
+      "label": "Prize card winner count",
+      "default": "1 Winner"
+    },
     {
       "type": "image_picker",
       "id": "prize_image",
@@ -635,11 +800,367 @@ body:has(.lp-giveaway) { margin: 0; overflow-x: hidden; }
       "default": "Standard U.S. shipping included. No cash alternative, substitution, or transfer permitted except at Sponsor's discretion."
     },
     {
+      "type": "header",
+      "content": "How to enter"
+    },
+    {
+      "type": "text",
+      "id": "enter_eyebrow",
+      "label": "Eyebrow",
+      "default": "How To Enter"
+    },
+    {
+      "type": "text",
+      "id": "enter_heading",
+      "label": "Heading",
+      "default": "Two Simple Steps"
+    },
+    {
+      "type": "text",
+      "id": "enter_subheading",
+      "label": "Subheading",
+      "default": "It takes about ten seconds — no purchase necessary. Comment as many times as you want for more chances to win."
+    },
+    {
+      "type": "richtext",
+      "id": "enter_step_1",
+      "label": "Step 1 text",
+      "default": "<p>Follow <strong>@lifeprousa</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "enter_step_2",
+      "label": "Step 2 text",
+      "default": "<p>Comment <strong>\"RUMBLEX\"</strong> on the giveaway Reel</p>"
+    },
+    {
+      "type": "text",
+      "id": "enter_cta_text",
+      "label": "Button text",
+      "default": "Enter Now On Instagram"
+    },
+    {
+      "type": "text",
+      "id": "enter_fine_print",
+      "label": "Fine print",
+      "default": "No limit on entries — each qualifying comment counts separately."
+    },
+    {
+      "type": "header",
+      "content": "Timeline & countdown"
+    },
+    {
+      "type": "text",
+      "id": "timeline_eyebrow",
+      "label": "Eyebrow",
+      "default": "Giveaway Timeline"
+    },
+    {
+      "type": "text",
+      "id": "timeline_heading",
+      "label": "Heading",
+      "default": "Mark Your Calendar"
+    },
+    {
+      "type": "text",
+      "id": "countdown_heading",
+      "label": "Countdown block label",
+      "default": "Entries Close In"
+    },
+    {
+      "type": "text",
+      "id": "timeline_start_label",
+      "label": "Card 1 label",
+      "default": "Start Date"
+    },
+    {
+      "type": "text",
+      "id": "timeline_start_value",
+      "label": "Card 1 value",
+      "default": "December 7, 2026"
+    },
+    {
+      "type": "text",
+      "id": "timeline_end_label",
+      "label": "Card 2 label",
+      "default": "End Date"
+    },
+    {
+      "type": "text",
+      "id": "timeline_end_value",
+      "label": "Card 2 value",
+      "default": "December 14, 2026"
+    },
+    {
+      "type": "text",
+      "id": "timeline_end_note",
+      "label": "Card 2 note",
+      "default": "11:59:59 PM Eastern Time"
+    },
+    {
+      "type": "text",
+      "id": "timeline_selection_label",
+      "label": "Card 3 label",
+      "default": "Winner Selection"
+    },
+    {
+      "type": "text",
+      "id": "timeline_selection_value",
+      "label": "Card 3 value",
+      "default": "By December 16, 2026, 11:59:59 PM Eastern Time"
+    },
+    {
+      "type": "text",
+      "id": "timeline_notification_label",
+      "label": "Card 4 label",
+      "default": "Winner Notification"
+    },
+    {
+      "type": "text",
+      "id": "timeline_notification_value",
+      "label": "Card 4 value",
+      "default": "Instagram Direct Message only"
+    },
+    {
+      "type": "header",
+      "content": "Official rules"
+    },
+    {
+      "type": "text",
+      "id": "rules_eyebrow",
+      "label": "Eyebrow",
+      "default": "Official Rules"
+    },
+    {
+      "type": "text",
+      "id": "rules_heading",
+      "label": "Heading",
+      "default": "Terms & Conditions"
+    },
+    {
+      "type": "text",
+      "id": "rules_subheading",
+      "label": "Subheading",
+      "default": "No purchase necessary to enter or win. Please read the complete official rules below."
+    },
+    {
+      "type": "text",
+      "id": "rule_01_title",
+      "label": "Rule 01 — title",
+      "default": "Sponsor"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_01_body",
+      "label": "Rule 01 — body",
+      "default": "<p>The Giveaway is offered solely and directly by <strong>Chai Vision LLC</strong>, doing business as Lifepro (\"Sponsor\"). Sponsor's business address is 465 Industrial Way W, Eatontown, NJ 07725. No other company, brand, or individual is a sponsor, co-sponsor, or administrator of this Giveaway.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_02_title",
+      "label": "Rule 02 — title",
+      "default": "Giveaway Period"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_02_body",
+      "label": "Rule 02 — body",
+      "default": "<p>The Giveaway opens on <strong>December 7, 2026</strong>, at the time the designated Giveaway Reel is published to the @lifeprousa Instagram account (\"Start Date\"), and closes on <strong>December 14, 2026 at 11:59:59 PM Eastern Time</strong> (\"End Date\") (collectively, the \"Giveaway Period\"). Entries received before or after the Giveaway Period are not eligible. Sponsor's records are the official timekeeper for the Giveaway.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_03_title",
+      "label": "Rule 03 — title",
+      "default": "Eligibility"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_03_body",
+      "label": "Rule 03 — body",
+      "default": "<p>The Giveaway is open only to legal residents of the fifty (50) United States and the District of Columbia who are at least eighteen (18) years of age and the age of majority in their state of residence at the time of entry, and who have a valid Instagram account in good standing.</p><p>Employees of Sponsor and its promotional partner, Malik Willis, and their immediate family members and members of the same household (whether related or not), are not eligible to enter or win.</p><p>The Giveaway is void where prohibited or restricted by law.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_04_title",
+      "label": "Rule 04 — title",
+      "default": "How to Enter"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_04_body",
+      "label": "Rule 04 — intro text",
+      "default": "<p>During the Giveaway Period, to be entered, an individual must:</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_04_step_1",
+      "label": "Rule 04 — requirement 1",
+      "default": "<p>Follow <strong>@lifeprousa</strong> on Instagram.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_04_step_2",
+      "label": "Rule 04 — requirement 2",
+      "default": "<p>Comment <strong>\"RUMBLEX\"</strong> on the designated Giveaway Reel on the @lifeprousa Instagram account.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_04_outro",
+      "label": "Rule 04 — closing text",
+      "default": "<p>Each separate qualifying comment constitutes one (1) entry (\"Entry\"). <strong>There is no limit on the number of qualifying comments an Entrant may submit.</strong></p><p>Entrants must follow @lifeprousa on Instagram to be eligible, and comments from accounts that do not follow @lifeprousa are invalid. Other engagement is optional and earns no additional entries. Automated, bot-generated, fraudulent, late, or Instagram-removed comments are invalid and ineligible. No purchase or payment of any kind is required to enter or win.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_05_title",
+      "label": "Rule 05 — title",
+      "default": "Winner Selection &amp; Odds"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_05_body",
+      "label": "Rule 05 — body",
+      "default": "<p>One (1) potential winner will be selected in a <strong>random drawing</strong> from among all eligible Entries received during the Giveaway Period. The drawing will be conducted by Sponsor, or Sponsor's designated representative, <strong>by December 16, 2026, at 11:59:59 PM Eastern Time</strong>. Each eligible Entry has an equal chance of being selected.</p><p><strong>Odds of winning depend on the total number of eligible Entries received during the Giveaway Period.</strong> Only Entries that satisfy all requirements in the How to Enter section and the eligibility requirements in the Eligibility section will be included in the drawing.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_06_title",
+      "label": "Rule 06 — title",
+      "default": "Prize"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_06_body",
+      "label": "Rule 06 — body",
+      "default": "<p>One (1) Lifepro Rumblex 4D Plus Vibration Plate signed by Malik Willis.</p><p>Standard U.S. shipping is included. The winner is responsible for any and all applicable federal, state, and local taxes associated with the receipt of the prize. No cash alternative, substitution, or transfer of the prize is permitted, except that Sponsor reserves the right, in its sole discretion, to substitute a prize of equal or greater value if the advertised prize becomes unavailable for any reason. The winner may be required to complete an IRS Form W-9 or equivalent if the value of the prize meets applicable reporting thresholds.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_07_title",
+      "label": "Rule 07 — title",
+      "default": "Winner Notification and Claim"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_07_body",
+      "label": "Rule 07 — body",
+      "default": "<p>The potential winner will be notified by direct message (DM) from the official @lifeprousa Instagram account. The potential winner must respond within <strong>forty-eight (48) hours</strong> of notification and verify eligibility and shipping details to claim the prize. Sponsor will never ask for payment or credit card details to claim a prize.</p><p>If a potential winner is ineligible, cannot be reached, or fails to respond within the required time period, that potential winner will <strong>forfeit the prize</strong> and Sponsor reserves the right, in its sole discretion, to select an alternate winner from the remaining eligible Entries.</p><p>The winner may be announced publicly on Lifepro's Instagram account and/or Stories. By accepting the prize, the winner grants Sponsor permission to use their Instagram username and comment content for promotional purposes related to the Giveaway, without additional compensation, except where prohibited by law.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_08_title",
+      "label": "Rule 08 — title",
+      "default": "General Conditions"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_08_body",
+      "label": "Rule 08 — body",
+      "default": "<p>Entrants agree to these Rules. Sponsor reserves the right, in its sole discretion and as permitted by law, to disqualify any individual who tampers with the entry process, engages in fraud, or violates these Rules, and to modify, suspend, or cancel the Giveaway if it is compromised or if technical failures or any other factor beyond Sponsor's reasonable control impairs its integrity.</p><p>Sponsor is not responsible for lost, late, incomplete, invalid, or misdirected Entries, or for any technical, hardware, software, or network failures of any kind related to participating in this Giveaway.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_09_title",
+      "label": "Rule 09 — title",
+      "default": "Instagram Disclaimer and Release"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_09_body",
+      "label": "Rule 09 — body",
+      "default": "<p>This Giveaway is in no way sponsored, endorsed, administered by, or associated with Instagram or Meta Platforms, Inc. Entrants release Instagram and Meta Platforms, Inc. from any and all liability in connection with this Giveaway, to the extent permitted by law.</p><p>By entering, each Entrant also releases and agrees to hold harmless Sponsor and its officers, directors, employees, and agents from any claims, damages, losses, or liabilities arising out of or in connection with participation in the Giveaway or the acceptance, use, or misuse of the prize, to the maximum extent permitted by applicable law.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_10_title",
+      "label": "Rule 10 — title",
+      "default": "Privacy"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_10_body",
+      "label": "Rule 10 — body",
+      "default": "<p>Personal information collected in connection with this Giveaway (such as a shipping address collected from the winner) will be used by Sponsor solely to administer the Giveaway and deliver the prize, in accordance with our Privacy Policy.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rule_11_title",
+      "label": "Rule 11 — title",
+      "default": "Disputes &amp; Governing Law"
+    },
+    {
+      "type": "text",
+      "id": "rule_12_title",
+      "label": "Rule 12 — title",
+      "default": "Contact"
+    },
+    {
+      "type": "richtext",
+      "id": "rule_12_body",
+      "label": "Rule 12 — body",
+      "default": "<p>Questions about these Rules may be directed to support@lifeprofitness.com.</p>"
+    },
+    {
+      "type": "text",
+      "id": "rules_last_updated",
+      "label": "Last-updated line",
+      "default": "Last updated December 4, 2026."
+    },
+    {
+      "type": "header",
+      "content": "Final CTA"
+    },
+    {
+      "type": "text",
+      "id": "final_cta_heading",
+      "label": "Heading",
+      "default": "Ready To Win The Rumblex 4D Plus?"
+    },
+    {
+      "type": "text",
+      "id": "final_cta_subheading",
+      "label": "Subheading",
+      "default": "Follow @lifeprousa and comment \"RUMBLEX\" on our giveaway Reel. Takes ten seconds — no purchase necessary."
+    },
+    {
+      "type": "header",
+      "content": "Legal & footer"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_ig_disclaimer",
+      "label": "Footer — Instagram disclaimer",
+      "default": "<p><strong>Instagram Disclaimer:</strong> This promotion is in no way sponsored, endorsed, administered by, or associated with Instagram or Meta.</p>"
+    },
+    {
+      "type": "text",
+      "id": "footer_privacy_label",
+      "label": "Footer — privacy link text",
+      "default": "Privacy Policy"
+    },
+    {
+      "type": "text",
+      "id": "footer_terms_label",
+      "label": "Footer — terms link text",
+      "default": "Terms of Service"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_legal_line",
+      "label": "Footer — legal line",
+      "default": "<p>No purchase necessary. Void where prohibited. Open to legal residents of the 50 United States and D.C., 18 years or older. Sponsor: Chai Vision LLC, 465 Industrial Way W, Eatontown, NJ 07725. See Official Rules above for complete details.</p>"
+    },
+    {
+      "type": "text",
+      "id": "footer_copyright",
+      "label": "Footer — copyright line",
+      "default": "© 2026 Lifepro. All rights reserved."
+    },
+    {
       "type": "text",
       "id": "governing_state",
       "label": "Governing state (legal)",
-      "info": "Used in the Disputes & Governing Law official rule.",
-      "default": "New Jersey"
+      "default": "New Jersey",
+      "info": "Used in the Disputes & Governing Law official rule."
     },
     {
       "type": "text",
